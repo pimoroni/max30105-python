@@ -11,4 +11,3 @@ while True:
         print("Waiting...")
         time.sleep(0.5)
     print("read")
-

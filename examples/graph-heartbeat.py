@@ -14,10 +14,10 @@ max30105.set_led_pulse_amplitude(1, 0.2)
 max30105.set_led_pulse_amplitude(2, 12.5)
 max30105.set_led_pulse_amplitude(3, 0)
 
-max30105.set_slot_mode(1, 'red')
-max30105.set_slot_mode(2, 'ir')
-max30105.set_slot_mode(3, 'off')
-max30105.set_slot_mode(4, 'off')
+max30105.set_slot_mode(1, "red")
+max30105.set_slot_mode(2, "ir")
+max30105.set_slot_mode(3, "off")
+max30105.set_slot_mode(4, "off")
 
 hr = HeartRate(max30105)
 
@@ -43,7 +43,7 @@ https://shop.pimoroni.com/products/breakout-garden-extender-kit
 
 delay = 10
 
-print("Starting readings in {} seconds...\n".format(delay))
+print(f"Starting readings in {delay} seconds...\n")
 time.sleep(delay)
 
 try:

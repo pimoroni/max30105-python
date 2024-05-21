@@ -17,10 +17,10 @@ max30105.set_led_pulse_amplitude(1, 0.0)
 max30105.set_led_pulse_amplitude(2, 0.0)
 max30105.set_led_pulse_amplitude(3, 12.5)
 
-max30105.set_slot_mode(1, 'red')
-max30105.set_slot_mode(2, 'ir')
-max30105.set_slot_mode(3, 'green')
-max30105.set_slot_mode(4, 'off')
+max30105.set_slot_mode(1, "red")
+max30105.set_slot_mode(2, "ir")
+max30105.set_slot_mode(3, "green")
+max30105.set_slot_mode(4, "off")
 
 hr = HeartRate(max30105)
 
@@ -64,7 +64,7 @@ file in the directory file_dir.
 
 delay = 10
 
-print("Starting readings in {} seconds...\n".format(delay))
+print(f"Starting readings in {delay} seconds...\n")
 time.sleep(delay)
 
 try:
@@ -90,15 +90,15 @@ try:
                     detected = True
                 else:
                     detected = False
-                print("Value: {:.2f} // Mean: {:.2f} // Delta: {:.2f} // \
-Change detected: {}".format(d, mean, delta, detected))
-                f.write("{:.2f},".format(d))
-                f.write("{:.2f},".format(mean))
-                f.write("{:.2f},".format(delta))
-                f.write("{},".format(detected))
+                print(f"Value: {d:.2f} // Mean: {mean:.2f} // Delta: {delta:.2f} // \
+Change detected: {detected}")
+                f.write(f"{d:.2f},")
+                f.write(f"{mean:.2f},")
+                f.write(f"{delta:.2f},")
+                f.write(f"{detected},")
                 time.sleep(0.05)
                 temp = max30105.get_temperature()
-                f.write("{:.2f}\n".format(temp))
+                f.write(f"{temp:.2f}\n")
                 time.sleep(0.05)
 
 except KeyboardInterrupt:
