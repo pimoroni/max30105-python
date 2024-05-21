@@ -29,7 +29,7 @@ class LEDModeAdapter(Adapter):
 
     def _decode(self, value):
         try:
-            return self.LOOPUP[value]
+            return self.LOOKUP[value]
         except IndexError:
             return 'off'
 
