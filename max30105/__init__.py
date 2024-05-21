@@ -504,7 +504,7 @@ class MAX30105:
     def get_data_ready_status(self):
         """Get the data-ready flag.
 
-        In particle-sensing mode this interrupt triggeres when a new sample has been placed into the FIFO.
+        In particle-sensing mode this interrupt triggers when a new sample has been placed into the FIFO.
 
         This flag is cleared upon read, or upon `get_samples()`
 

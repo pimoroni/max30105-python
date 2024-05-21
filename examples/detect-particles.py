@@ -51,7 +51,7 @@ smoke or fire detector, or in life-critical situations. It's
 for fun/novelty use only, so bear that in mind while using it.
 
 This example uses the green LED to detect the amount of green
-light reflected back to the sensor. An increase in relected
+light reflected back to the sensor. An increase in reflected
 light should correlate to an increase in particles in front of
 the sensor.
 
