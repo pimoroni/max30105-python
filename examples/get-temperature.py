@@ -4,7 +4,6 @@
 # smoke or fire detector, or in life-critical situations. It's
 # for fun/novelty use only, so bear that in mind while using it.
 
-import datetime
 import time
 
 from max30105 import MAX30105
