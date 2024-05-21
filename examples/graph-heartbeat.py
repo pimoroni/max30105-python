@@ -4,6 +4,7 @@
 # for fun/novelty use only, so bear that in mind while using it.
 
 import time
+
 from max30105 import MAX30105, HeartRate
 
 max30105 = MAX30105()
