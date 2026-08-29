@@ -1,6 +1,7 @@
 """MAX30105 Driver."""
 import struct
 import time
+from importlib.metadata import PackageNotFoundError, version
 from typing import ClassVar
 
 from i2cdevice import BitField, Device, Register, _int_to_bytes
@@ -8,7 +9,10 @@ from i2cdevice.adapter import Adapter, LookupAdapter
 
 from .spo2 import SPO2, heart_rate_and_oxygen_saturation
 
-__version__ = "0.1.0"
+try:
+    __version__ = version("max30105")
+except PackageNotFoundError:
+    __version__ = "0.0.0"
 
 __all__ = ["MAX30105", "SPO2", "HeartRate", "heart_rate_and_oxygen_saturation"]
 
