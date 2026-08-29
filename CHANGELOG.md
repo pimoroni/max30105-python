@@ -1,3 +1,11 @@
+0.1.0
+-----
+
+* New: SpO2 estimation, ported from the Maxim MAXREFDES117# algorithm
+* New: read-spo2.py example
+* Repackage to hatch/pyproject.toml
+* Bugfix: fix typo in LEDModeAdapter decode
+
 0.0.5
 -----
 

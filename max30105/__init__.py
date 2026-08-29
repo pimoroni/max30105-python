@@ -6,7 +6,11 @@ from typing import ClassVar
 from i2cdevice import BitField, Device, Register, _int_to_bytes
 from i2cdevice.adapter import Adapter, LookupAdapter
 
-__version__ = "0.0.5"
+from .spo2 import SPO2, heart_rate_and_oxygen_saturation
+
+__version__ = "0.1.0"
+
+__all__ = ["MAX30105", "SPO2", "HeartRate", "heart_rate_and_oxygen_saturation"]
 
 CHIP_ID = 0x15
 I2C_ADDRESS = 0x57
