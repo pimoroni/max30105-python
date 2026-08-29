@@ -4,8 +4,9 @@
 # smoke or fire detector, or in life-critical situations. It's
 # for fun/novelty use only, so bear that in mind while using it.
 
-import time
 import datetime
+import time
+
 from max30105 import MAX30105, HeartRate
 
 max30105 = MAX30105()
@@ -16,10 +17,10 @@ max30105.set_led_pulse_amplitude(1, 0.0)
 max30105.set_led_pulse_amplitude(2, 0.0)
 max30105.set_led_pulse_amplitude(3, 12.5)
 
-max30105.set_slot_mode(1, 'red')
-max30105.set_slot_mode(2, 'ir')
-max30105.set_slot_mode(3, 'green')
-max30105.set_slot_mode(4, 'off')
+max30105.set_slot_mode(1, "red")
+max30105.set_slot_mode(2, "ir")
+max30105.set_slot_mode(3, "green")
+max30105.set_slot_mode(4, "off")
 
 hr = HeartRate(max30105)
 
@@ -50,7 +51,7 @@ smoke or fire detector, or in life-critical situations. It's
 for fun/novelty use only, so bear that in mind while using it.
 
 This example uses the green LED to detect the amount of green
-light reflected back to the sensor. An increase in relected
+light reflected back to the sensor. An increase in reflected
 light should correlate to an increase in particles in front of
 the sensor.
 
@@ -63,7 +64,7 @@ file in the directory file_dir.
 
 delay = 10
 
-print("Starting readings in {} seconds...\n".format(delay))
+print(f"Starting readings in {delay} seconds...\n")
 time.sleep(delay)
 
 try:
@@ -81,25 +82,18 @@ try:
                     data.pop(0)
                 mean = sum(data) / float(len(data))
                 means.append(mean)
-                if len(means) > delta_size:
-                    delta = means[-1] - means[-delta_size]
-                else:
-                    delta = 0
-                if delta > threshold:
-                    detected = True
-                else:
-                    detected = False
-                print("Value: {:.2f} // Mean: {:.2f} // Delta: {:.2f} // \
-Change detected: {}".format(d, mean, delta, detected))
-                f.write("{:.2f},".format(d))
-                f.write("{:.2f},".format(mean))
-                f.write("{:.2f},".format(delta))
-                f.write("{},".format(detected))
+                delta = means[-1] - means[-delta_size] if len(means) > delta_size else 0
+                detected = delta > threshold
+                print(f"Value: {d:.2f} // Mean: {mean:.2f} // Delta: {delta:.2f} // \
+Change detected: {detected}")
+                f.write(f"{d:.2f},")
+                f.write(f"{mean:.2f},")
+                f.write(f"{delta:.2f},")
+                f.write(f"{detected},")
                 time.sleep(0.05)
                 temp = max30105.get_temperature()
-                f.write("{:.2f}\n".format(temp))
+                f.write(f"{temp:.2f}\n")
                 time.sleep(0.05)
 
 except KeyboardInterrupt:
     f.close()
-    pass

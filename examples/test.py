@@ -1,5 +1,6 @@
-import smbus2
 import time
+
+import smbus2
 
 bus = smbus2.SMBus(1)
 
@@ -10,4 +11,3 @@ while True:
         print("Waiting...")
         time.sleep(0.5)
     print("read")
-
