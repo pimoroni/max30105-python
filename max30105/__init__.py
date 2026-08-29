@@ -1,6 +1,7 @@
 """MAX30105 Driver."""
 import struct
 import time
+from typing import ClassVar
 
 from i2cdevice import BitField, Device, Register, _int_to_bytes
 from i2cdevice.adapter import Adapter, LookupAdapter
@@ -16,7 +17,7 @@ def bit(n):
 
 
 class LEDModeAdapter(Adapter):
-    LOOKUP = [
+    LOOKUP: ClassVar[list] = [
         "off",
         "red",
         "ir",
@@ -37,7 +38,7 @@ class LEDModeAdapter(Adapter):
         try:
             return self.LOOKUP.index(value)
         except ValueError:
-            raise ValueError("Invalid slot mode {}".format(value))
+            raise ValueError(f"Invalid slot mode {value}") from None
 
 
 class PulseAmplitudeAdapter(Adapter):
@@ -185,7 +186,7 @@ class HeartRate:
                     delta = t - last_beat
                     last_beat = t
                     bpm = 60 / delta
-                    bpm_vals = bpm_vals[1:] + [bpm]
+                    bpm_vals = [*bpm_vals[1:], bpm]
                     bpm_avg = sum(bpm_vals) / average_over
 
             if t - last_update >= delay:
@@ -386,11 +387,7 @@ class MAX30105:
 
         self.clear_fifo()
 
-        result = []
-        for x in range(0, len(data), 3):
-            result.append((data[x] << 16) | (data[x + 1] << 8) | data[x + 2])
-
-        return result
+        return [(data[x] << 16) | (data[x + 1] << 8) | data[x + 2] for x in range(0, len(data), 3)]
 
     def get_chip_id(self):
         """Return the revision and part IDs."""
@@ -439,7 +436,7 @@ class MAX30105:
         elif slot == 4:
             self._max30105.set("LED_MODE_CONTROL", slot4=mode)
         else:
-            raise ValueError("Invalid LED slot: {}".format(slot))
+            raise ValueError(f"Invalid LED slot: {slot}")
 
     def set_led_pulse_amplitude(self, led, amplitude):
         """Set the LED pulse amplitude in milliamps.
@@ -455,7 +452,7 @@ class MAX30105:
         elif led == 3:
             self._max30105.set("LED_PULSE_AMPLITUDE", led3_mA=amplitude)
         else:
-            raise ValueError("Invalid LED: {}".format(led))
+            raise ValueError(f"Invalid LED: {led}")
 
     def set_fifo_almost_full_count(self, count):
         """Set number of FIFO slots remaining for Almost Full trigger.

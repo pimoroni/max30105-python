@@ -82,14 +82,8 @@ try:
                     data.pop(0)
                 mean = sum(data) / float(len(data))
                 means.append(mean)
-                if len(means) > delta_size:
-                    delta = means[-1] - means[-delta_size]
-                else:
-                    delta = 0
-                if delta > threshold:
-                    detected = True
-                else:
-                    detected = False
+                delta = means[-1] - means[-delta_size] if len(means) > delta_size else 0
+                detected = delta > threshold
                 print(f"Value: {d:.2f} // Mean: {mean:.2f} // Delta: {delta:.2f} // \
 Change detected: {detected}")
                 f.write(f"{d:.2f},")
@@ -103,4 +97,3 @@ Change detected: {detected}")
 
 except KeyboardInterrupt:
     f.close()
-    pass

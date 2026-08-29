@@ -3,6 +3,7 @@
 # NOTE! This code should not be used for medical diagnosis. It's
 # for fun/novelty use only, so bear that in mind while using it.
 
+import contextlib
 import time
 
 from max30105 import MAX30105, HeartRate
@@ -52,7 +53,5 @@ delay = 10
 print(f"Starting readings in {delay} seconds...\n")
 time.sleep(delay)
 
-try:
+with contextlib.suppress(KeyboardInterrupt):
     hr.on_beat(display_heartrate, average_over=4)
-except KeyboardInterrupt:
-    pass
